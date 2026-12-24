@@ -1162,36 +1162,6 @@
 </body>
 </html>
 
-<!-- ==================== ALL-IN-ONE VISUAL WALLPAPER SETUP ==================== -->
-
-<!-- Fullscreen Moving Background -->
-<video id="bg-video" autoplay loop muted playsinline></video>
-
-<!-- Bottom Settings Toggle & Visual Thumbnail Menu -->
-<div id="wp-container">
-  <div id="wp-menu" class="wp-hidden">
-    <div class="wp-header">Choose Moving Wallpaper</div>
-    <div class="wp-grid">
-      <button class="wp-thumb-btn" onclick="setWallpaper('img/spiderman.mp4')" title="Spider-Man">
-        <video src="img/spiderman.mp4" autoplay loop muted playsinline></video>
-      </button>
-      <button class="wp-thumb-btn" onclick="setWallpaper('img/dark.mp4')" title="Dark">
-        <video src="img/dark.mp4" autoplay loop muted playsinline></video>
-      </button>
-      <button class="wp-thumb-btn" onclick="setWallpaper('img/l-from-death-note.1920x1080.mp4')" title="L (Death Note)">
-        <video src="img/l-from-death-note.1920x1080.mp4" autoplay loop muted playsinline></video>
-      </button>
-      <button class="wp-thumb-btn" onclick="setWallpaper('img/sasuke-uchiha-rainy-night.1920x1080.mp4')" title="Sasuke Rainy Night">
-        <video src="img/sasuke-uchiha-rainy-night.1920x1080.mp4" autoplay loop muted playsinline></video>
-      </button>
-      <button class="wp-thumb-btn" onclick="setWallpaper('img/itachi-and-kisame-in-the-rain.3840x2160.mp4')" title="Itachi & Kisame">
-        <video src="img/itachi-and-kisame-in-the-rain.3840x2160.mp4" autoplay loop muted playsinline></video>
-      </button>
-    </div>
-  </div>
-  <button id="wp-toggle-btn" onclick="toggleWpMenu()">⚙️ Wallpapers</button>
-</div>
-
 <style>
   /* Force existing body/desktop backgrounds to be transparent so moving video shows */
   html, body, .desktop, #desktop {
@@ -1200,17 +1170,17 @@
   }
 
   /* Fullscreen Video Layer */
-  #bg-video {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    object-fit: cover;
-    z-index: -10;
-    pointer-events: none;
-    background-color: #111;
-  }
+  #bg-video, #bg-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -10;
+  pointer-events: none;
+  background-color: #111;
+}
 
   /* Bottom Settings Bar (Positioned just above the Windows 11 taskbar) */
   #wp-container {
@@ -1300,16 +1270,13 @@
   function toggleWpMenu() {
     document.getElementById('wp-menu').classList.toggle('wp-hidden');
   }
-  function setWallpaper(filePath) {
+    function setWallpaper(filePath) {
     const video = document.getElementById('bg-video');
     let img = document.getElementById('bg-image');
 
     if (!img) {
       img = document.createElement('img');
       img.id = 'bg-image';
-      const videoZ = window.getComputedStyle(video).zIndex;
-      img.style.cssText = 'position:fixed; top:0; left:0; width:100vw; height:100vh; object-fit:cover; pointer-events:none; display:none;';
-      img.style.zIndex = (videoZ && videoZ !== 'auto') ? videoZ : '1';
       video.parentNode.insertBefore(img, video);
     }
 
@@ -1325,6 +1292,9 @@
       video.load();
       video.play();
     }
+
+    localStorage.setItem('savedWin11Wallpaper', filePath);
+  }
 
     localStorage.setItem('savedWin11Wallpaper', filePath);
   }
