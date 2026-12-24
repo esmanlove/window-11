@@ -15,4 +15,5 @@ createapp("cinecloud", "./Cine-Cloud/src/index.html", "img/ft.jpeg", "Cine-Cloud
 createapp("cineos", "./CineOS/index.html", "img/cineos.png", "Cine-OS");
 createapp("subwaysurfers", "./Subway_Surfers_Berlin.html", "img/subway.png", "Subway Surfers");
 createapp("figuredecomp", "./figure-decomp-main/figure-decomp-main/index.html", "img/figure.png", "Figure Decomp");
-createapp("novasearch", "./browser.html", "img/edge.png", "NovaSearch");
+createapp("mantle", "./Mantle.html", "img/mantle.png", "Mantle");
+
