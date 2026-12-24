@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaSearch</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1e293b, #090d16 75%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 20px;
+    }
+    .logo {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #60a5fa, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .search-box {
+      width: 100%;
+      max-width: 660px;
+      display: flex;
+      gap: 8px;
+      background: #1e293b;
+      padding: 8px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1rem;
+      padding: 8px 16px;
+      outline: none;
+    }
+    button, .action-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: #3b82f6;
+      color: #fff;
+      text-decoration: none;
+      display: inline-block;
+    }
+    button:hover, .action-btn:hover { opacity: 0.9; }
+    .btn-back { background: #334155; margin-bottom: 14px; }
+    .btn-green { background: #10b981; }
+
+    .shortcuts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 14px;
+      width: 100%;
+      max-width: 660px;
+      margin-top: 28px;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px 10px;
+      text-align: center;
+      text-decoration: none;
+      color: #f8fafc;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .card:hover { background: #334155; transform: translateY(-2px); }
+    .icon { font-size: 1.6rem; display: block; margin-bottom: 8px; }
+
+    .container { width: 100%; max-width: 660px; margin-top: 24px; }
+    .web-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .result-item {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .result-item:hover { background: #273549; }
+    .result-title { color: #60a5fa; font-weight: 700; font-size: 1.05rem; }
+    .result-item p { color: #cbd5e1; font-size: 0.9rem; margin-top: 6px; line-height: 1.4; }
+
+    .article-box {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 22px;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+    .article-box h2 { color: #fff; margin-bottom: 12px; font-size: 1.5rem; }
+    .article-box p { margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <div class="logo">NovaSearch</div>
+
+  <form class="search-box" onsubmit="searchInsidePage(event)">
+    <input id="query" type="text" placeholder="Search anything (e.g. roblox) or type a website..." autocomplete="off" />
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="shortcuts">
+    <a class="card" href="./CineOS/index.html"><span class="icon">🎬</span>Cine-OS</a>
+    <a class="card" href="./Cine-Cloud/src/index.html"><span class="icon">☁️</span>Cine-Cloud</a>
+    <a class="card" href="./Subway_Surfers_Berlin.html"><span class="icon">🏃</span>Subway Surfers</a>
+  </div>
+
+  <div id="content" class="container"></div>
+
+  <script>
+    const input = document.getElementById('query');
+    const contentDiv = document.getElementById('content');
+    let lastResultsHTML = '';
+
+    async function searchInsidePage(e) {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q) return;
+
+      // Open local .html files directly inside the Windows 11 window
+      if (q.startsWith('./') || q.endsWith('.html')) {
+        window.location.href = q;
+        return;
+      }
+
+      // If user typed a full domain/URL like roblox.com, open it directly
+      if (q.startsWith('http://') || q.startsWith('https://')) {
+        window.open(q, '_blank', 'noopener');
+        return;
+      }
+      if (/^[a-zA-Z0-9-]+\.[a-zA-Z]{2,}/.test(q)) {
+        window.open('https://' + q, '_blank', 'noopener');
+        return;
+      }
+
+      const cleanSite = q.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const webBarHTML = `
+        <div class="web-bar">
+          <a class="action-btn btn-green" href="https://www.${cleanSite}.com" target="_blank" rel="noopener">Open ${cleanSite}.com ↗</a>
+          <a class="action-btn" href="https://duckduckgo.com{encodeURIComponent(q)}" target="_blank" rel="noopener">Search "${q}" on DuckDuckGo ↗</a>
+        </div>
+      `;
+
+      contentDiv.innerHTML = webBarHTML + '<div class="result-item"><p>Loading instant results...</p></div>';
+
+      try {
+        const res = await fetch(
+          `https://wikipedia.org{encodeURIComponent(q)}&utf8=&format=json&origin=*`
+        );
+        const data = await res.json();
+        const items = data.query?.search || [];
+
+        if (!items.length) {
+          lastResultsHTML = webBarHTML + `<div class="result-item"><p>No instant summary found for "${q}". Use the buttons above to open the site or search DuckDuckGo.</p></div>`;
+          contentDiv.innerHTML = lastResultsHTML;
+          return;
+        }
+
+        lastResultsHTML = webBarHTML + items.slice(0, 6).map(item => `
+          <div class="result-item" onclick="loadArticle('${item.title.replace(/'/g, "\\'")}')">
+            <div class="result-title">${item.title}</div>
+            <p>${item.snippet}...</p>
+          </div>
+        `).join('');
+
+        contentDiv.innerHTML = lastResultsHTML;
+      } catch {
+        lastResultsHTML = webBarHTML;
+        contentDiv.innerHTML = webBarHTML;
+      }
+    }
+
+    async function loadArticle(title) {
+      contentDiv.innerHTML = '<div class="result-item"><p>Loading inside window...</p></div>';
+      try {
+        const res = await fetch(
+          `https://wikipedia.org{encodeURIComponent(title)}&format=json&origin=*`
+        );
+        const data = await res.json();
+        const pages = data.query.pages;
+        const page = Object.values(pages)[0];
+
+        contentDiv.innerHTML = `
+          <button class="btn-back" onclick="goBackToResults()">← Back to results</button>
+          <div class="article-box">
+            <h2>${page.title}</h2>
+            <p>${page.extract || 'No summary available.'}</p>
+            <a class="action-btn" href="https://wikipedia.org{encodeURIComponent(page.title.replace(/ /g, '_'))}" target="_blank" rel="noopener">Read Full Page ↗</a>
+          </div>
+        `;
+      } catch {
+        contentDiv.innerHTML = '<div class="result-item"><p>Failed to load article.</p></div>';
+      }
+    }
+
+    function goBackToResults() {
+      contentDiv.innerHTML = lastResultsHTML;
+    }
+  </script>
+</body>
+</html>
