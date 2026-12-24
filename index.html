@@ -1280,17 +1280,17 @@ body {
   function toggleWpMenu() {
     document.getElementById('wp-menu').classList.toggle('wp-hidden');
   }
-       function setWallpaper(filePath) {
+         function setWallpaper(filePath) {
     const video = document.getElementById('bg-video');
-    const imgDiv = document.getElementById('bg-image');
+    const img = document.getElementById('bg-image');
 
     if (filePath.match(/\.(gif|jpe?g|png)$/i)) {
       video.pause();
       video.style.display = 'none';
-      imgDiv.style.backgroundImage = `url('${filePath}')`;
-      imgDiv.style.display = 'block';
+      img.src = filePath;
+      img.style.display = 'block';
     } else {
-      imgDiv.style.display = 'none';
+      img.style.display = 'none';
       video.style.display = 'block';
       video.src = filePath;
       video.load();
@@ -1299,8 +1299,6 @@ body {
 
     localStorage.setItem('savedWin11Wallpaper', filePath);
   }
-
-
   window.addEventListener('DOMContentLoaded', () => {
     const saved = localStorage.getItem('savedWin11Wallpaper') || 'img/spiderman.mp4';
     setWallpaper(saved);
@@ -1309,8 +1307,9 @@ body {
 <!-- ==================== ALL-IN-ONE SETTINGS, WALLPAPER & TAB DISGUISE ==================== -->
 
 <!-- Fullscreen Moving Background -->
-<img id="bg-image" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; object-fit:cover; z-index:3; pointer-events:none;">
+<img id="bg-image" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; object-fit:cover; z-index:4; transform:translateZ(0); pointer-events:none;">
 <video id="bg-video" autoplay loop muted playsinline></video>
+
 
 <!-- Bottom-Left Gear Settings Toggle & Menu -->
 <div id="wp-container">
