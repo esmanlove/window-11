@@ -1300,14 +1300,33 @@
   function toggleWpMenu() {
     document.getElementById('wp-menu').classList.toggle('wp-hidden');
   }
-
   function setWallpaper(filePath) {
     const video = document.getElementById('bg-video');
-    video.src = filePath;
-    video.load();
-    video.play();
+    let img = document.getElementById('bg-image');
+
+    if (!img) {
+      img = document.createElement('img');
+      img.id = 'bg-image';
+      img.style.cssText = 'position:fixed; top:0; left:0; width:100vw; height:100vh; object-fit:cover; z-index:-1; pointer-events:none; display:none;';
+      video.parentNode.insertBefore(img, video);
+    }
+
+    if (filePath.match(/\.(gif|jpe?g|png)$/i)) {
+      video.pause();
+      video.style.display = 'none';
+      img.src = filePath;
+      img.style.display = 'block';
+    } else {
+      img.style.display = 'none';
+      video.style.display = 'block';
+      video.src = filePath;
+      video.load();
+      video.play();
+    }
+
     localStorage.setItem('savedWin11Wallpaper', filePath);
   }
+
 
   window.addEventListener('DOMContentLoaded', () => {
     const saved = localStorage.getItem('savedWin11Wallpaper') || 'img/spiderman.mp4';
@@ -1340,6 +1359,22 @@
       <button class="wp-thumb-btn" onclick="setWallpaper('img/itachi-and-kisame-in-the-rain.3840x2160.mp4')" title="Itachi & Kisame">
         <video src="img/itachi-and-kisame-in-the-rain.3840x2160.mp4" autoplay loop muted playsinline></video>
       </button>
+            <button class="wp-thumb-btn" onclick="setWallpaper('img/girl.gif')" title="Girl">
+        <img src="img/girl.gif" style="width:100%; height:100%; object-fit:cover;">
+      </button>
+      <button class="wp-thumb-btn" onclick="setWallpaper('img/gg.gif')" title="GG">
+        <img src="img/gg.gif" style="width:100%; height:100%; object-fit:cover;">
+      </button>
+      <button class="wp-thumb-btn" onclick="setWallpaper('img/damn.gif')" title="Damn">
+        <img src="img/damn.gif" style="width:100%; height:100%; object-fit:cover;">
+      </button>
+      <button class="wp-thumb-btn" onclick="setWallpaper('img/windows-11-abstract.jpg')" title="Windows 11 Abstract">
+        <img src="img/windows-11-abstract.jpg" style="width:100%; height:100%; object-fit:cover;">
+      </button>
+      <button class="wp-thumb-btn" onclick="setWallpaper('img/blue-aesthetic.png')" title="Blue Aesthetic">
+        <img src="img/blue-aesthetic.png" style="width:100%; height:100%; object-fit:cover;">
+      </button>
+
     </div>
 
     <!-- Section 2: Tab Disguise -->
