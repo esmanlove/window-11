@@ -1164,16 +1164,23 @@
 
 <style>
   /* Force existing body/desktop backgrounds to be transparent so moving video shows */
-  html, body, .desktop, #desktop {
-    background-image: none !important;
-    background-color: transparent !important;
-  }
+ html, .desktop, #desktop {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+body {
+  background-color: #111;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
 
-  /* Fullscreen Video Layer */
-  #bg-video, #bg-image {
+/* Fullscreen Video Layer */
+#bg-video {
   position: fixed;
   top: 0;
-  left: 0;
+ left: 0;
   width: 100vw;
   height: 100vh;
   object-fit: cover;
@@ -1270,35 +1277,22 @@
   function toggleWpMenu() {
     document.getElementById('wp-menu').classList.toggle('wp-hidden');
   }
-    function setWallpaper(filePath) {
+     function setWallpaper(filePath) {
     const video = document.getElementById('bg-video');
-    let img = document.getElementById('bg-image');
-
-    if (!img) {
-      img = document.createElement('img');
-      img.id = 'bg-image';
-      video.parentNode.insertBefore(img, video);
-    }
 
     if (filePath.match(/\.(gif|jpe?g|png)$/i)) {
       video.pause();
       video.style.display = 'none';
-      img.src = filePath;
-      img.style.display = 'block';
+      document.body.style.backgroundImage = `url('${filePath}')`;
     } else {
-      img.style.display = 'none';
+      document.body.style.backgroundImage = 'none';
       video.style.display = 'block';
       video.src = filePath;
       video.load();
       video.play();
     }
-
     localStorage.setItem('savedWin11Wallpaper', filePath);
   }
-
-    localStorage.setItem('savedWin11Wallpaper', filePath);
-  }
-
 
   window.addEventListener('DOMContentLoaded', () => {
     const saved = localStorage.getItem('savedWin11Wallpaper') || 'img/spiderman.mp4';
