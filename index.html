@@ -1747,14 +1747,34 @@ body {
   }
 
   // 3. Make sure the remaining #bg-video plays immediately and switches cleanly when clicked
-  window.setWallpaper = function(filePath) {
-    const vid = document.getElementById('bg-video');
-    if (!vid) return;
+window.setWallpaper = function(filePath) {
+  const vid = document.getElementById('bg-video');
+  if (!vid) return;
+
+  let img = document.getElementById('bg-image');
+  if (!img) {
+    img = document.createElement('img');
+    img.id = 'bg-image';
+    img.style.cssText = 'position:fixed; top:0; left:0; width:100vw; height:100vh; object-fit:cover; z-index:4; transform:translateZ(0); pointer-events:none; display:none;';
+    vid.parentNode.insertBefore(img, vid);
+  }
+
+  if (/\.(gif|jpe?g|png|webp)$/i.test(filePath)) {
+    vid.pause();
+    vid.style.display = 'none';
+    img.src = filePath;
+    img.style.display = 'block';
+  } else {
+    img.style.display = 'none';
+    vid.style.display = 'block';
     vid.src = filePath;
     vid.load();
     vid.play().catch(() => {});
-    localStorage.setItem('savedWin11Wallpaper', filePath);
-  };
+  }
+
+  localStorage.setItem('savedWin11Wallpaper', filePath);
+};
+
 
   // Start with a working video (or your last saved pick)
   const initialWp = localStorage.getItem('savedWin11Wallpaper') || 'img/dark.mp4';
