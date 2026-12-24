@@ -1300,14 +1300,14 @@
   function toggleWpMenu() {
     document.getElementById('wp-menu').classList.toggle('wp-hidden');
   }
-  function setWallpaper(filePath) {
+    function setWallpaper(filePath) {
     const video = document.getElementById('bg-video');
     let img = document.getElementById('bg-image');
 
     if (!img) {
       img = document.createElement('img');
       img.id = 'bg-image';
-      img.style.cssText = 'position:fixed; top:0; left:0; width:100vw; height:100vh; object-fit:cover; z-index:-1; pointer-events:none; display:none;';
+      img.style.cssText = 'position:fixed; top:0; left:0; width:100vw; height:100vh; object-fit:cover; z-index:0; pointer-events:none; display:none;';
       video.parentNode.insertBefore(img, video);
     }
 
