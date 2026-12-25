@@ -1915,10 +1915,196 @@ function toggleWin11Settings() {
   document.getElementById('win11-settings-app').classList.toggle('hidden');
 }
 
+const w11Pages = {
+  'System': `
+    <h2 style="font-size:24px; margin-bottom:16px;">System</h2>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">🖥️ Display</div><div style="font-size:12px; color:#aaa;">Monitors, brightness, night light, display profile</div></div>
+      <span style="color:#aaa;">❯</span>
+    </div>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">🔊 Sound</div><div style="font-size:12px; color:#aaa;">Volume levels, output, input, sound devices</div></div>
+      <span style="color:#aaa;">❯</span>
+    </div>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">🔔 Notifications</div><div style="font-size:12px; color:#aaa;">Alerts from apps and system, do not disturb</div></div>
+      <input type="checkbox" checked style="accent-color:#60cdff; width:18px; height:18px;">
+    </div>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">🔋 Power & battery</div><div style="font-size:12px; color:#aaa;">Sleep, battery usage, battery saver</div></div>
+      <span style="color:#aaa;">❯</span>
+    </div>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">ℹ️ About</div><div style="font-size:12px; color:#aaa;">Windows 11 Web Edition • 16 GB RAM • Device specifications</div></div>
+      <span style="color:#aaa;">❯</span>
+    </div>
+  `,
+  'Bluetooth & devices': `
+    <h2 style="font-size:24px; margin-bottom:16px;">Bluetooth & devices</h2>
+    <div class="w11-card" style="margin-bottom:16px;">
+      <div><div style="font-weight:600; font-size:15px;">ᛒ Bluetooth</div><div style="font-size:12px; color:#aaa;">Discoverable as "Student-PC"</div></div>
+      <input type="checkbox" checked style="accent-color:#60cdff; width:18px; height:18px;">
+    </div>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">🎧 AirPods Pro</div><div style="font-size:12px; color:#4ade80;">Connected • Audio</div></div>
+      <span style="color:#aaa;">•••</span>
+    </div>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">🖱️ Wireless Mouse</div><div style="font-size:12px; color:#aaa;">Paired • 88% battery</div></div>
+      <span style="color:#aaa;">•••</span>
+    </div>
+  `,
+  'Network & internet': `
+    <h2 style="font-size:24px; margin-bottom:16px;">Network & internet</h2>
+    <div class="w11-card" style="margin-bottom:18px;">
+      <div>
+        <div style="font-weight:600; font-size:15px;">📶 Herman (Wi-Fi 6)</div>
+        <div style="font-size:12px; color:#aaa; margin-top:2px;">Secured • 5 GHz • Connected</div>
+      </div>
+      <span style="color:#4ade80; font-size:12px; background:rgba(74,222,128,0.12); padding:4px 10px; border-radius:20px;">● Connected</span>
+    </div>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">📡 Wi-Fi</div><div style="font-size:12px; color:#aaa;">Connect, manage known networks</div></div>
+      <input type="checkbox" checked style="accent-color:#60cdff; width:18px; height:18px;">
+    </div>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">🔗 Add connection</div><div style="font-size:12px; color:#aaa;">Set up a new wireless or VPN network</div></div>
+      <span style="color:#aaa;">❯</span>
+    </div>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">✈️ Airplane mode</div><div style="font-size:12px; color:#aaa;">Stop all wireless communication</div></div>
+      <input type="checkbox" style="accent-color:#60cdff; width:18px; height:18px;">
+    </div>
+  `,
+  'Personalization': `
+    <h2 style="font-size:24px; margin-bottom:16px;">Personalization</h2>
+    <div style="display:flex; gap:18px; align-items:center; margin-bottom:20px; background:rgba(255,255,255,0.04); padding:16px; border-radius:10px; border:1px solid rgba(255,255,255,0.08);">
+      <div id="w11-wp-preview-box" style="width:230px; height:132px; border-radius:8px; border:3px solid #333; overflow:hidden; position:relative; background:#090d16; box-shadow:0 8px 24px rgba(0,0,0,0.6);">
+        <video id="w11-preview-vid" autoplay loop muted playsinline style="width:100%; height:100%; object-fit:cover;"></video>
+        <img id="w11-preview-img" style="width:100%; height:100%; object-fit:cover; display:none;">
+        <div style="position:absolute; bottom:0; width:100%; height:14px; background:rgba(255,255,255,0.85); display:flex; justify-content:center; align-items:center; gap:3px;">
+          <span style="width:6px; height:6px; background:#0078d4; border-radius:1px;"></span>
+          <span style="width:6px; height:6px; background:#555; border-radius:1px;"></span>
+          <span style="width:6px; height:6px; background:#555; border-radius:1px;"></span>
+        </div>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:13px; font-weight:600; margin-bottom:8px;">Select a theme or moving wallpaper</div>
+        <div id="w11-wp-grid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;"></div>
+      </div>
+    </div>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">🖼️ Background</div><div style="font-size:12px; color:#aaa;">Moving video wallpaper, image, solid color</div></div>
+      <span style="color:#60cdff; font-size:12px;">Active</span>
+    </div>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">🌙 Dark mode</div><div style="font-size:12px; color:#aaa;">Use Windows 11 dark glass theme across apps</div></div>
+      <input type="checkbox" checked style="accent-color:#60cdff; width:18px; height:18px;">
+    </div>
+    <div class="w11-card" style="cursor:pointer;" onclick="toggleMiniWallpaper()">
+      <div><div style="font-weight:500;">🎭 Tab Disguise & Quick Switcher</div><div style="font-size:12px; color:#aaa;">Open the bottom-left mini wallpaper & disguise menu</div></div>
+      <span style="color:#aaa;">❯</span>
+    </div>
+  `,
+  'Apps': `
+    <h2 style="font-size:24px; margin-bottom:16px;">Apps</h2>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">🌐 Google Chrome</div><div style="font-size:12px; color:#aaa;">Google LLC • 342 MB • Installed</div></div>
+      <span style="color:#aaa;">•••</span>
+    </div>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">💻 Visual Studio Code</div><div style="font-size:12px; color:#aaa;">Microsoft Corporation • 410 MB • Installed</div></div>
+      <span style="color:#aaa;">•••</span>
+    </div>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">🚀 Startup apps</div><div style="font-size:12px; color:#aaa;">Manage apps that start automatically when you sign in</div></div>
+      <span style="color:#aaa;">❯</span>
+    </div>
+  `,
+  'Accounts': `
+    <h2 style="font-size:24px; margin-bottom:16px;">Accounts</h2>
+    <div class="w11-card" style="margin-bottom:16px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="w11-avatar">EA</div>
+        <div><div style="font-weight:600;">Student Account</div><div style="font-size:12px; color:#aaa;">ea808468@mcsstudent.org • Administrator</div></div>
+      </div>
+      <span style="color:#60cdff; font-size:12px;">Verified</span>
+    </div>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">🔑 Sign-in options</div><div style="font-size:12px; color:#aaa;">Windows Hello, PIN, security key, password</div></div>
+      <span style="color:#aaa;">❯</span>
+    </div>
+  `,
+  'Privacy & security': `
+    <h2 style="font-size:24px; margin-bottom:16px;">Privacy & security</h2>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">🛡️ Windows Security</div><div style="font-size:12px; color:#4ade80;">No actions needed • Virus & threat protection active</div></div>
+      <span style="color:#aaa;">❯</span>
+    </div>
+    <div class="w11-card">
+      <div><div style="font-weight:500;">📍 Location permissions</div><div style="font-size:12px; color:#aaa;">Allow apps to access your location</div></div>
+      <input type="checkbox" style="accent-color:#60cdff; width:18px; height:18px;">
+    </div>
+  `
+};
+
 function switchW11Tab(el, title) {
   document.querySelectorAll('.w11-nav').forEach(n => n.classList.remove('active'));
   el.classList.add('active');
-  document.getElementById('w11-heading').innerText = title;
+  const mainArea = document.querySelector('.w11-main');
+  if (mainArea && w11Pages[title]) {
+    mainArea.innerHTML = w11Pages[title];
+    if (title === 'Personalization') {
+      loadPersonalizationWallpapers();
+    }
+  }
+}
+
+function loadPersonalizationWallpapers() {
+  const currentWp = localStorage.getItem('savedWin11Wallpaper') || 'img/dark.mp4';
+  const prevVid = document.getElementById('w11-preview-vid');
+  const prevImg = document.getElementById('w11-preview-img');
+  const grid = document.getElementById('w11-wp-grid');
+
+  const updatePreviewMonitor = (path) => {
+    if (/\.(gif|jpe?g|png|webp)$/i.test(path)) {
+      prevVid.style.display = 'none';
+      prevImg.src = path;
+      prevImg.style.display = 'block';
+    } else {
+      prevImg.style.display = 'none';
+      prevVid.src = path;
+      prevVid.style.display = 'block';
+      prevVid.play().catch(() => {});
+    }
+  };
+
+  updatePreviewMonitor(currentWp);
+
+  if (grid) {
+    grid.innerHTML = '';
+    document.querySelectorAll('#wp-container .wp-thumb-btn').forEach(btn => {
+      const clone = btn.cloneNode(true);
+      clone.style.width = '100%';
+      clone.style.height = '44px';
+      clone.style.borderRadius = '6px';
+      clone.style.overflow = 'hidden';
+      clone.style.cursor = 'pointer';
+      clone.style.border = '2px solid rgba(255,255,255,0.15)';
+      
+      clone.onclick = () => {
+        btn.click();
+        setTimeout(() => {
+          const updated = localStorage.getItem('savedWin11Wallpaper') || currentWp;
+          updatePreviewMonitor(updated);
+        }, 50);
+      };
+
+      const v = clone.querySelector('video');
+      if (v) { v.muted = true; v.play().catch(() => {}); }
+      grid.appendChild(clone);
+    });
+  }
 }
 
 function filterW11() {
